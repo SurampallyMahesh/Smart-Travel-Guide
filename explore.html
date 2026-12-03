@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore Destinations | TravelGuide</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+</head>
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header class="navbar">
+        <div class="logo">Travel<span>Guide.</span></div>
+
+       <nav>
+    <a href="index.html">Home</a>
+    <a href="explore.html">Explore Destinations</a>
+    <a href="destination-details.html">Destination Details</a>
+    <a href="travel-planner.html">Travel Planner</a>
+    <a href="budget-guide.html">Budget Guide</a>
+    <a href="travel-guidance.html">Travel Guidance</a>
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+</nav>
+        </nav>
+
+        <a href="index.html" class="nav-btn">Home</a>
+    </header>
+
+    <!-- EXPLORE HERO -->
+    <section class="explore-hero">
+        <div>
+            <p>YOUR JOURNEY STARTS HERE</p>
+            <h1>Explore Amazing <span>Destinations</span></h1>
+            <p>Discover beautiful places, unique cultures and unforgettable experiences.</p>
+        </div>
+    </section>
+
+    <!-- DESTINATION SEARCH -->
+    <section class="explore-search-section">
+        <div class="explore-search">
+            <input
+                type="text"
+                id="exploreSearch"
+                placeholder="Search destinations..."
+            >
+            <button onclick="searchPlaces(document.getElementById('exploreSearch').value.trim())">
+    Search
+</button>
+        </div>
+    </section>
+
+    <!-- CATEGORY FILTERS -->
+    <section class="explore-main">
+
+        <div class="explore-heading">
+            <p>DISCOVER YOUR WORLD</p>
+            <h2>Find Your Perfect Destination</h2>
+            <span>Choose a destination based on your interests.</span>
+        </div>
+
+        <div class="filter-buttons">
+            <button class="filter-btn active" onclick="filterCategory('all', this)">All</button>
+            <button class="filter-btn" onclick="filterCategory('india', this)">India</button>
+            <button class="filter-btn" onclick="filterCategory('international', this)">International</button>
+            <button class="filter-btn" onclick="filterCategory('beaches', this)">Beaches</button>
+            <button class="filter-btn" onclick="filterCategory('mountains', this)">Mountains</button>
+            <button class="filter-btn" onclick="filterCategory('cities', this)">Cities</button>
+            <button class="filter-btn" onclick="filterCategory('heritage', this)">Heritage</button>
+        </div>
+
+        <!-- DESTINATION CARDS -->
+
+<!-- LIVE SEARCH RESULTS -->
+<section id="liveResultsSection" style="display: none;">
+    <h2 id="liveResultsTitle">Places to Explore</h2>
+    <div id="liveResults" class="explore-grid"></div>
+    <!-- FAMOUS PLACE DETAILS MODAL -->
+<div id="placeDetailsModal" class="details-modal">
+
+    <div class="details-content">
+
+        <button class="close-btn"
+    onclick="document.getElementById('placeDetailsModal').style.display='none'">
+    &times;
+</button>
+
+        <h2 id="placeDetailsTitle">Place Name</h2>
+
+        <p id="placeDetailsCategory"></p>
+
+        <h3>About This Place</h3>
+        <p id="placeDetailsAbout"></p>
+
+        <h3>Why Is It Famous?</h3>
+        <p id="placeDetailsFamous"></p>
+
+        <h3>Why Should You Visit?</h3>
+        <p id="placeDetailsVisit"></p>
+
+        <h3>Things to Experience</h3>
+        <p id="placeDetailsActivities"></p>
+
+        <h3>Best Time to Visit</h3>
+        <p id="placeDetailsBestTime"></p>
+
+        <div id="placeDetailsMap"></div>
+
+    </div>
+
+</div>
+</section>
+
+        <div class="explore-grid" id="destinationGrid">
+
+            <div class="explore-card" data-category="india beaches">
+                <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2" alt="Goa">
+                <div class="explore-card-info">
+                    <span>INDIA · BEACHES</span>
+                    <h3>Goa</h3>
+                    <p>Enjoy beautiful beaches, coastal views and vibrant culture.</p>
+                    <button onclick="showDetails('Goa', 'Enjoy beautiful beaches, coastal views and vibrant culture.')">View Details →</button>
+                </div>
+            </div>
+
+            <div class="explore-card" data-category="india mountains">
+                <img src="https://images.unsplash.com/photo-1626621341517-bbf3d9990a23" alt="Manali">
+                <div class="explore-card-info">
+                    <span>INDIA · MOUNTAINS</span>
+                    <h3>Manali</h3>
+                    <p>Explore snow-covered mountains and beautiful valleys.</p>
+                    <button onclick="showDetails('Manali', 'Explore snow-covered mountains and beautiful valleys.')">View Details →</button>
+                </div>
+            </div>
+
+            <div class="explore-card" data-category="india beaches">
+                <img src="https://images.unsplash.com/photo-1602216056096-3b40cc0c9944" alt="Kerala">
+                <div class="explore-card-info">
+                    <span>INDIA · BEACHES</span>
+                    <h3>Kerala</h3>
+                    <p>Discover peaceful backwaters and beautiful greenery.</p>
+                    <button onclick="showDetails('Kerala', 'Discover peaceful backwaters and beautiful greenery.')">View Details →</button>
+                </div>
+            </div>
+<!-- MALDIVES -->
+<div class="explore-card" data-category="international beaches">
+    <img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8" alt="Maldives">
+    <div class="explore-card-info">
+        <span>INTERNATIONAL · BEACHES</span>
+        <h3>Maldives</h3>
+        <p>Explore crystal-clear waters, white sandy beaches and tropical islands.</p>
+        <button onclick="showDetails('Maldives', 'Explore crystal-clear waters, white sandy beaches and tropical islands.')">View Details →</button>
+    </div>
+</div>
+
+<!-- ANDAMAN -->
+<div class="explore-card" data-category="india beaches">
+    <img src="https://images.unsplash.com/photo-1582972236019-ea4af5ffe587" alt="Andaman">
+    <div class="explore-card-info">
+        <span>INDIA · BEACHES</span>
+        <h3>Andaman</h3>
+        <p>Discover Radhanagar Beach and beautiful turquoise waters.</p>
+        <button onclick="showDetails('Andaman', 'Discover Radhanagar Beach and beautiful turquoise waters.')">View Details →</button>
+    </div>
+</div>
+
+<!-- THAILAND -->
+<div class="explore-card" data-category="international beaches">
+    <img src="https://images.unsplash.com/photo-1504214208698-ea1916a2195a" alt="Thailand">
+    <div class="explore-card-info">
+        <span>INTERNATIONAL · BEACHES</span>
+        <h3>Thailand</h3>
+        <p>Experience tropical coastlines, island views and Patong Beach.</p>
+        <button onclick="showDetails('Thailand', 'Experience tropical coastlines, island views and Patong Beach.')">View Details →</button>
+    </div>
+</div>
+
+            <div class="explore-card" data-category="india heritage">
+                <img src="https://images.unsplash.com/photo-1599661046827-dacff0c0f09a" alt="Jaipur">
+                <div class="explore-card-info">
+                    <span>INDIA · HERITAGE</span>
+                    <h3>Jaipur</h3>
+                    <p>Experience royal palaces and historical architecture.</p>
+                    <button onclick="showDetails('Jaipur', 'Experience royal palaces and historical architecture.')">View Details →</button>
+                </div>
+            </div>
+
+            <div class="explore-card" data-category="international mountains">
+                <img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7" alt="Switzerland">
+                <div class="explore-card-info">
+                    <span>INTERNATIONAL · MOUNTAINS</span>
+                    <h3>Switzerland</h3>
+                    <p>Discover stunning Alpine mountains and lakes.</p>
+                    <button onclick="showDetails('Switzerland', 'Discover stunning Alpine mountains and lakes.')">View Details →</button>
+                </div>
+            </div>
+
+            <div class="explore-card" data-category="international cities">
+                <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34" alt="Paris">
+                <div class="explore-card-info">
+                    <span>INTERNATIONAL · CITIES</span>
+                    <h3>Paris</h3>
+                    <p>Explore iconic landmarks and charming city streets.</p>
+                    <button onclick="showDetails('Paris', 'Explore iconic landmarks and charming city streets.')">View Details →</button>
+                </div>
+            </div>
+
+            <div class="explore-card" data-category="international beaches">
+                <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4" alt="Bali">
+                <div class="explore-card-info">
+                    <span>INTERNATIONAL · BEACHES</span>
+                    <h3>Bali</h3>
+                    <p>Enjoy tropical beaches and beautiful island scenery.</p>
+                    <button onclick="showDetails('Bali', 'Enjoy tropical beaches and beautiful island scenery.')">View Details →</button>
+                </div>
+            </div>
+
+            <div class="explore-card" data-category="international heritage">
+                <img src="https://images.unsplash.com/photo-1548013146-72479768bada" alt="Agra">
+                <div class="explore-card-info">
+                    <span>INDIA · HERITAGE</span>
+                    <h3>Agra</h3>
+                    <p>Discover the magnificent Taj Mahal and Mughal history.</p>
+                    <button onclick="showDetails('Agra', 'Discover the magnificent Taj Mahal and Mughal history.')">View Details →</button>
+                </div>
+            </div>
+
+        </div>
+
+        <p id="noResults" class="no-results" hidden>
+            No destinations found. Try another search.
+        </p>
+
+    </section>
+
+    <!-- DESTINATION DETAILS POPUP -->
+    <div id="detailsModal" class="details-modal">
+        <div class="details-content">
+            <button class="close-modal" onclick="closeDetails()">×</button>
+            <h2 id="detailsTitle"></h2>
+            <p id="detailsDescription"></p>
+            <button class="modal-btn" onclick="closeDetails()">Close</button>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+
+            <div class="footer-about">
+                <h2>Travel<span>Guide.</span></h2>
+                <p>Discover amazing destinations and make every journey unforgettable.</p>
+            </div>
+
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+                <a href="index.html">Home</a>
+                <a href="explore.html">Explore Destinations</a>
+                <a href="#">About Us</a>
+                <a href="#">Contact Us</a>
+            </div>
+
+            <div class="footer-contact">
+                <h3>Contact Us</h3>
+                <p>Email: info@travelguide.com</p>
+                <p>Location: Hyderabad, India</p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 TravelGuide. All Rights Reserved.</p>
+            <p>Explore More. Travel More. Live More.</p>
+        </div>
+    </footer>
+
+    <script src="js/explore.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</body>
+</html>
