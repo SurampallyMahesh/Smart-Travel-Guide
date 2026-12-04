@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Travel Guide | Destinations</title>
+    <link rel="stylesheet" href="destination.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <h2>Travel<span>Guide.</span></h2>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="#home">Explore Destination</a>
+            <a href="#destination">Destination Details</a>
+            <a href="#attractions">Travel Planner</a>
+            <a href="#map">Road Map</a>
+            <a href="#guidelines">Travel Guidelines</a>
+        </div>
+    </nav>
+
+    <!-- Destination Selection -->
+    <section class="selector" id="home">
+        <h1>Explore Your Next Destination</h1>
+        <p>Choose from India and international places, or search any place in the world.</p>
+
+        <div class="search-box">
+            <select id="destinationSelect"></select>
+
+            <div class="search-wrap">
+                <input
+                    type="text"
+                    id="destinationSearch"
+                    placeholder="Search any place: Charminar, Paris, Bali..."
+                    autocomplete="off">
+                <ul class="suggestions" id="suggestions"></ul>
+            </div>
+
+            <button id="searchBtn">Search</button>
+        </div>
+
+        <p class="search-status" id="searchStatus"></p>
+    </section>
+
+    <!-- Destination Details -->
+    <section class="destination-section" id="destination">
+
+        <div class="hero">
+            <img id="destinationImage" src="" alt="Destination">
+        </div>
+
+        <div class="details">
+            <h1 id="destinationName"></h1>
+            <h3 id="destinationLocation"></h3>
+            <p id="destinationDescription"></p>
+        </div>
+
+    </section>
+
+    <!-- Tourist Attractions -->
+    <section class="attractions-section" id="attractions">
+        <h2>Popular Tourist Attractions</h2>
+        <div class="attraction-container" id="attractionContainer">
+        </div>
+    </section>
+
+    <!-- Best Time (changes with today's date and the time of day) -->
+    <section class="season-section" id="guidelines">
+        <h2>Best Time to Visit</h2>
+
+        <div class="season-card">
+            <p class="season-now-label" id="seasonNowLabel"></p>
+            <h3 class="season-status" id="seasonNowStatus"></h3>
+            <p class="season-now-text" id="seasonNowText"></p>
+
+            <div id="seasonChart">
+                <div class="month-bar" id="monthBar"></div>
+                <p class="season-legend">Taller bar = better time to visit. The box shows the current month.</p>
+            </div>
+
+            <h3 id="bestTime"></h3>
+            <p id="seasonDescription"></p>
+            <p class="season-next" id="seasonNext"></p>
+            <p class="season-note" id="seasonNote"></p>
+        </div>
+
+        <h2 class="day-title">Best Time of Day</h2>
+
+        <div class="day-card">
+            <p class="season-now-label" id="dayNowLabel"></p>
+            <h3 class="season-status s5" id="dayBest"></h3>
+            <p class="season-now-text" id="dayBestText"></p>
+            <p class="day-now-line" id="dayNowLine"></p>
+            <p class="sun-line" id="sunLine"></p>
+            <div class="day-grid" id="dayGrid"></div>
+            <p class="season-note" id="dayNote"></p>
+        </div>
+    </section>
+
+    <!-- Nearby Places and Road Map -->
+    <section class="map-section" id="map">
+        <h2>Nearby Places &amp; Road Map</h2>
+        <p>Choose a starting point and a place to visit to see the road map.</p>
+
+        <div class="map-controls">
+            <label for="startSelect">Starting point</label>
+            <select id="startSelect"></select>
+        </div>
+
+        <div class="map-layout">
+
+            <div class="places-list" id="placesList">
+            </div>
+
+            <div class="map-box">
+                <iframe
+                    id="mapFrame"
+                    title="Road map"
+                    loading="lazy"
+                    allowfullscreen
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+                <p class="route-label" id="routeLabel"></p>
+                <a id="openMapLink" class="map-link" href="#" target="_blank" rel="noopener">
+                    Open in Google Maps →
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Smart Travel Guide | Explore the World</p>
+    </footer>
+
+    <script src="destination.js"></script>
+</body>
+</html>
