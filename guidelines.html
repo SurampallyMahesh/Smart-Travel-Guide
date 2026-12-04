@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Guidelines</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo">Travel<span>Guide</span></div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="explore-destination.html">Explore Destination</a>
+            <a href="destination-details.html">Destination Details</a>
+            <a href="travel-planner.html">Travel Planner</a>
+            <a href="budget-guide.html">Budget Guide</a>
+            <a href="travel-guidelines.html" class="active">Travel Guidelines</a>
+        </nav>
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="guidelines-hero">
+        <div class="hero-content">
+            <p class="hero-label">TRAVEL SMARTER</p>
+            <h1>Travel Guidelines</h1>
+
+            <p>
+                Discover useful travel information and prepare yourself
+                for a safe, comfortable, and memorable journey.
+            </p>
+        </div>
+    </section>
+
+
+    <!-- DESTINATION SEARCH -->
+    <section class="destination-search-section">
+
+        <div class="section-heading">
+            <h2>Explore Any Destination</h2>
+
+            <p>
+                Search for any city, country, or place anywhere in the world.
+            </p>
+        </div>
+
+        <div class="search-container">
+
+            <div class="search-input-wrapper">
+                <span class="search-icon">⌕</span>
+
+                <input
+                    type="text"
+                    id="destinationSearch"
+                    placeholder="Search city, country, landmark..."
+                    autocomplete="off"
+                >
+
+                <button id="searchButton" type="button">
+                    Search
+                </button>
+            </div>
+
+            <div id="suggestions" class="suggestions"></div>
+
+            <p class="search-hint">
+                Example: Paris, Tokyo, Hyderabad, Eiffel Tower, Maldives
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- SELECTED DESTINATION INFORMATION -->
+    <section id="destinationInfo" class="destination-info hidden">
+
+        <div class="destination-image">
+            <img
+                id="destinationImage"
+                src=""
+                alt="Selected destination"
+            >
+        </div>
+
+        <div class="destination-description">
+
+            <p class="destination-label">YOUR SELECTED DESTINATION</p>
+
+            <h2 id="destinationName">Destination Name</h2>
+
+            <p id="destinationLocation"></p>
+
+            <p id="destinationSummary">
+                Search and select a destination to see its information.
+            </p>
+
+            <a
+                id="mapLink"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="map-button"
+            >
+                View on Map
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- GUIDELINES SECTION -->
+    <section class="guidelines-section">
+
+        <div class="section-heading">
+            <h2>Travel Guidelines</h2>
+
+            <p>
+                Important tips to help you prepare for your trip.
+            </p>
+        </div>
+
+
+        <!-- TABS -->
+        <div class="tabs">
+
+            <button class="tab active" data-category="packing">
+                Packing
+            </button>
+
+            <button class="tab" data-category="safety">
+                Safety
+            </button>
+
+            <button class="tab" data-category="essentials">
+                Essentials
+            </button>
+
+            <button class="tab" data-category="culture">
+                Culture
+            </button>
+
+            <button class="tab" data-category="food">
+                Food
+            </button>
+
+        </div>
+
+
+        <!-- GUIDELINE CARDS -->
+        <div id="guidelineGrid" class="guideline-grid"></div>
+
+    </section>
+
+
+    <!-- PACKING CHECKLIST -->
+    <section class="checklist-section">
+
+        <div class="section-heading">
+            <h2>Travel Packing Checklist</h2>
+
+            <p>
+                Check the items as you prepare for your journey.
+            </p>
+        </div>
+
+        <div class="checklist-card">
+
+            <div class="checklist-header">
+
+                <h3>Your Packing Progress</h3>
+
+                <span id="progressText">0% Completed</span>
+
+            </div>
+
+            <div class="progress-bar">
+                <div id="progressFill"></div>
+            </div>
+
+            <div id="packingChecklist" class="packing-checklist"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- DISCLAIMER -->
+    <section class="travel-note">
+
+        <h3>Before You Travel</h3>
+
+        <p>
+            Travel requirements, visa rules, local laws, health advice,
+            and safety conditions can change. Always check official
+            government and local authority websites before travelling.
+        </p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <h3>TravelGuide</h3>
+
+        <p>Explore the world. Travel with confidence.</p>
+
+        <p class="copyright">
+            © 2026 TravelGuide. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <script src="guidelines.js"></script>
+
+</body>
+</html>
