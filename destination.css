@@ -1,0 +1,710 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f5f8fa;
+    color: #263238;
+}
+
+/* Navigation */
+
+.navbar {
+    background: #ffffff;
+    color: #000000;
+    padding: 20px 7%;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.navbar h2 {
+    color: #000000;
+}
+
+.navbar h2 span {
+    color: #45d6b5;
+}
+
+.nav-links {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    color: #000000;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding-bottom: 6px;
+    border-bottom: 3px solid transparent;
+    transition: 0.25s;
+}
+
+.nav-links a:hover {
+    color: #000000;
+    border-bottom-color: #000000;
+}
+
+/* Header */
+
+.selector {
+    text-align: center;
+    padding: 55px 20px;
+    background: #e0f5f1;
+}
+
+.selector h1 {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.selector p {
+    margin-bottom: 22px;
+    color: #52656d;
+}
+
+select, input {
+    padding: 12px;
+    border: 1px solid #b8c9ce;
+    border-radius: 7px;
+    font-size: 16px;
+}
+
+select {
+    width: 220px;
+}
+
+/* Dropdown + search box */
+
+.search-box {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.search-box select {
+    background: white;
+    cursor: pointer;
+}
+
+.search-wrap {
+    position: relative;
+    width: 380px;
+    max-width: 100%;
+    text-align: left;
+}
+
+.search-wrap input {
+    width: 100%;
+}
+
+.search-box button {
+    background: #168c78;
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.search-box button:hover {
+    background: #106c5d;
+}
+
+.selector .search-status {
+    margin: 14px 0 0;
+    min-height: 20px;
+    font-size: 14px;
+    color: #168c78;
+}
+
+/* Search suggestions (like Google Maps) */
+
+.suggestions {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    margin-top: 6px;
+    background: white;
+    border: 1px solid #d5e0e4;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    list-style: none;
+    max-height: 400px;
+    overflow-y: auto;
+    z-index: 50;
+}
+
+.suggestions.show {
+    display: block;
+}
+
+.suggestion {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    cursor: pointer;
+    border-bottom: 1px solid #f0f4f5;
+}
+
+.suggestion:last-child {
+    border-bottom: none;
+}
+
+.suggestion:hover,
+.suggestion.active {
+    background: #e0f5f1;
+}
+
+.sugg-icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f0f4f5;
+    border-radius: 50%;
+    font-size: 16px;
+}
+
+.sugg-text {
+    min-width: 0;
+}
+
+.sugg-title {
+    font-size: 15px;
+    font-weight: bold;
+    color: #263238;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sugg-desc {
+    font-size: 13px;
+    color: #617078;
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Destination */
+
+.destination-section {
+    padding: 45px 8%;
+}
+
+.hero img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 15px;
+}
+
+.details {
+    padding: 25px 0;
+}
+
+.details h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.details h3 {
+    color: #168c78;
+    margin-bottom: 15px;
+}
+
+.details p {
+    line-height: 1.8;
+    color: #52656d;
+}
+
+/* Attractions */
+
+.attractions-section {
+    padding: 45px 8%;
+    background: white;
+}
+
+.attractions-section h2,
+.season-section h2,
+.map-section h2 {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.attraction-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
+
+.attraction-card {
+    background: #f5f8fa;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    transition: transform 0.3s;
+}
+
+.attraction-card:hover {
+    transform: translateY(-6px);
+}
+
+.attraction-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.attraction-card h3 {
+    padding: 15px 15px 8px;
+}
+
+.attraction-card p {
+    padding: 0 15px 18px;
+    line-height: 1.5;
+    color: #617078;
+}
+
+.no-results {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: #617078;
+    padding: 20px;
+}
+
+/* Best Time */
+
+.season-section {
+    padding: 45px 8%;
+}
+
+.season-card {
+    background: #dff5ed;
+    padding: 30px;
+    text-align: center;
+    border-radius: 12px;
+}
+
+.season-card h3 {
+    color: #168c78;
+    margin-bottom: 12px;
+}
+
+/* Best Time to Visit (based on today's date) */
+
+.season-now-label {
+    color: #d99a4e;
+    font-size: 13px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.season-card .season-status {
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.season-card .season-status.s5,
+.season-card .season-status.s4 {
+    color: #168c78;
+}
+
+.season-card .season-status.s3 {
+    color: #b9862a;
+}
+
+.season-card .season-status.s2,
+.season-card .season-status.s1 {
+    color: #c0504d;
+}
+
+.season-now-text {
+    max-width: 620px;
+    margin: 0 auto;
+    line-height: 1.6;
+    color: #52656d;
+}
+
+.month-bar {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 6px;
+    align-items: end;
+    max-width: 620px;
+    margin: 24px auto 10px;
+}
+
+.month-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 2px;
+    border-radius: 8px;
+}
+
+.month-col.now {
+    background: white;
+    box-shadow: 0 0 0 2px #168c78;
+}
+
+.month-fill {
+    width: 100%;
+    border-radius: 5px 5px 0 0;
+}
+
+.month-fill.s5 { background: #168c78; }
+.month-fill.s4 { background: #5fbf9f; }
+.month-fill.s3 { background: #f0c36a; }
+.month-fill.s2 { background: #f09a6a; }
+.month-fill.s1 { background: #d96a6a; }
+
+.month-col span {
+    font-size: 11px;
+    color: #617078;
+}
+
+.month-col.now span {
+    font-weight: bold;
+    color: #263238;
+}
+
+.season-legend {
+    font-size: 12px;
+    color: #718087;
+    margin-bottom: 22px;
+}
+
+.season-next {
+    font-weight: bold;
+    margin-top: 12px;
+    color: #263238;
+}
+
+.season-note {
+    font-size: 12px;
+    color: #718087;
+    margin-top: 10px;
+}
+
+/* Best Time of Day */
+
+.day-title {
+    margin-top: 45px;
+}
+
+.day-card {
+    background: white;
+    border-left: 5px solid #e99b45;
+    padding: 30px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+}
+
+.day-card .season-status {
+    font-size: 26px;
+    margin-bottom: 8px;
+    color: #168c78;
+}
+
+.day-now-line {
+    font-weight: bold;
+    margin-top: 12px;
+    color: #263238;
+}
+
+.sun-line {
+    margin-top: 12px;
+    font-size: 14px;
+    color: #52656d;
+}
+
+.day-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin: 26px auto 14px;
+    max-width: 920px;
+}
+
+.day-slot {
+    position: relative;
+    background: #f5f8fa;
+    border: 1px solid #e3eaed;
+    border-radius: 12px;
+    padding: 18px 12px;
+    text-align: center;
+}
+
+.day-slot.now {
+    background: white;
+    border: 2px solid #168c78;
+}
+
+.day-slot.is-best {
+    background: #f0faf6;
+}
+
+.day-tag {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #168c78;
+    color: white;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 2px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+}
+
+.day-icon {
+    font-size: 26px;
+}
+
+.day-slot h4 {
+    font-size: 16px;
+    margin: 6px 0 2px;
+}
+
+.day-range {
+    font-size: 12px;
+    color: #617078;
+    margin-bottom: 10px;
+}
+
+.day-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: bold;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+    color: #263238;
+}
+
+.day-badge.s5 { background: #168c78; color: white; }
+.day-badge.s4 { background: #5fbf9f; }
+.day-badge.s3 { background: #f0c36a; }
+.day-badge.s2 { background: #f09a6a; }
+.day-badge.s1 { background: #d96a6a; color: white; }
+
+.day-slot p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #52656d;
+}
+
+/* Nearby Places and Road Map */
+
+.map-section {
+    background: white;
+    padding: 45px 8%;
+}
+
+.map-section > p {
+    text-align: center;
+    margin: -15px 0 25px;
+    color: #617078;
+}
+
+.map-controls {
+    max-width: 340px;
+    margin: 0 auto 28px;
+}
+
+.map-controls label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.map-controls select {
+    width: 100%;
+}
+
+.map-layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 22px;
+    align-items: start;
+}
+
+.places-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 520px;
+    overflow-y: auto;
+}
+
+.place-btn {
+    width: 100%;
+    text-align: left;
+    background: #f5f8fa;
+    color: #263238;
+    border: 1px solid #d5e0e4;
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 15px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    transition: 0.25s;
+}
+
+.place-btn span {
+    font-size: 13px;
+    line-height: 1.4;
+    color: #617078;
+}
+
+.place-btn:hover {
+    background: #e0f5f1;
+}
+
+.place-btn.active {
+    background: #dff5ed;
+    border-color: #168c78;
+}
+
+.map-box {
+    background: #f5f8fa;
+    border-radius: 12px;
+    padding: 12px;
+}
+
+.map-box iframe {
+    width: 100%;
+    height: 450px;
+    border: 0;
+    border-radius: 10px;
+    display: block;
+}
+
+.route-label {
+    margin: 14px 4px 8px;
+    font-weight: bold;
+    color: #168c78;
+}
+
+.map-link {
+    display: inline-block;
+    margin: 0 4px 4px;
+    color: #168c78;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.map-link:hover {
+    text-decoration: underline;
+}
+
+/* Footer */
+
+footer {
+    background: #123b52;
+    color: white;
+    padding: 22px;
+    text-align: center;
+}
+
+/* Smaller screens: keep the six links centred and wrapped */
+
+@media(max-width: 1100px) {
+    .navbar {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .nav-links {
+        gap: 20px;
+    }
+}
+
+@media(max-width: 900px) {
+    .map-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .places-list {
+        max-height: 320px;
+    }
+
+    .map-box iframe {
+        height: 350px;
+    }
+
+    .day-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile */
+
+@media(max-width: 600px) {
+    .navbar {
+        flex-direction: column;
+    }
+
+    .nav-links {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .selector h1 {
+        font-size: 26px;
+    }
+
+    .search-box select,
+    .search-wrap {
+        width: 100%;
+    }
+
+    .hero img {
+        height: 240px;
+    }
+
+    .details h1 {
+        font-size: 26px;
+    }
+
+    .month-bar {
+        gap: 3px;
+    }
+
+    .month-col span {
+        font-size: 9px;
+    }
+}
