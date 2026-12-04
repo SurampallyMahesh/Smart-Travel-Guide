@@ -1,11 +1,12 @@
 ﻿
 from flask import Flask, jsonify, request, session
+from flask_cors import CORS
 from werkzeug.security import generate_password_hash, check_password_hash
 import sqlite3
 import os
 
 app = Flask(__name__)
-
+CORS(app, supports_credentials=True)
 # Secret key for session management
 app.secret_key = os.environ.get(
     "SECRET_KEY",

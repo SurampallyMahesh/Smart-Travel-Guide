@@ -1,0 +1,333 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Smart Travel Guide</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #dcefeb, #f5f8f7);
+            padding: 25px;
+        }
+
+        .register-container {
+            display: flex;
+            width: 850px;
+            max-width: 100%;
+            min-height: 520px;
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.12);
+        }
+
+        .welcome-section {
+            width: 45%;
+            background:
+                linear-gradient(rgba(10, 54, 52, 0.65),
+                rgba(10, 54, 52, 0.75)),
+                url("https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1000")
+                center/cover;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 35px;
+        }
+
+        .welcome-section h1 {
+            font-size: 32px;
+            margin-bottom: 18px;
+        }
+
+        .welcome-section p {
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .register-box {
+            width: 55%;
+            padding: 45px 40px;
+        }
+
+        .logo {
+            color: #173b35;
+            font-size: 23px;
+            font-weight: bold;
+            margin-bottom: 28px;
+        }
+
+        .logo span {
+            color: #e99b45;
+        }
+
+        h2 {
+            color: #173b35;
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .input-group {
+            margin-bottom: 17px;
+        }
+
+        .input-group label {
+            display: block;
+            color: #444;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #d8e1df;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus {
+            border-color: #174b50;
+            box-shadow: 0 0 5px rgba(23,75,80,0.15);
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 65px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            color: #174b50;
+            cursor: pointer;
+            font-size: 12px;
+            width: auto;
+        }
+
+        .register-btn {
+            width: 100%;
+            padding: 14px;
+            background: #173b35;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 5px;
+        }
+
+        .register-btn:hover {
+            background: #e99b45;
+        }
+
+        #message {
+            text-align: center;
+            margin-top: 13px;
+            font-size: 14px;
+        }
+
+        .login-text {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        a {
+            color: #174b50;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: #e99b45;
+        }
+
+        .back-home {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            font-size: 13px;
+        }
+
+        @media (max-width: 650px) {
+            .register-container {
+                flex-direction: column;
+            }
+
+            .welcome-section {
+                width: 100%;
+                min-height: 180px;
+                padding: 25px;
+            }
+
+            .welcome-section h1 {
+                font-size: 25px;
+            }
+
+            .register-box {
+                width: 100%;
+                padding: 30px 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="register-container">
+
+        <div class="welcome-section">
+            <h1>Explore the World!</h1>
+            <p>
+                Your next adventure starts here.
+                Create your account and discover
+                amazing destinations with Smart Travel Guide.
+            </p>
+        </div>
+
+        <div class="register-box">
+
+            <div class="logo">Travel<span>Guide.</span></div>
+
+            <h2>Create Account</h2>
+            <p class="subtitle">Join us and start your journey.</p>
+
+            <form id="registerForm">
+
+                <div class="input-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name"
+                           placeholder="Enter your full name" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email"
+                           placeholder="Enter your email" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Password</label>
+
+                    <div class="password-wrapper">
+                        <input type="password" id="password"
+                               placeholder="Create a password"
+                               required minlength="8">
+
+                        <button type="button"
+                                class="toggle-password"
+                                onclick="togglePassword()">
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit" class="register-btn">
+                    Create Account
+                </button>
+
+            </form>
+
+            <p id="message"></p>
+
+            <p class="login-text">
+                Already have an account?
+                <a href="login.html">Login</a>
+            </p>
+
+            <a href="index.html" class="back-home">
+                ← Back to Home
+            </a>
+
+        </div>
+    </div>
+
+    <script>
+        function togglePassword() {
+            const password = document.getElementById("password");
+            const button = document.querySelector(".toggle-password");
+
+            if (password.type === "password") {
+                password.type = "text";
+                button.textContent = "Hide";
+            } else {
+                password.type = "password";
+                button.textContent = "Show";
+            }
+        }
+
+        document.getElementById("registerForm")
+        .addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const name = document.getElementById("name").value;
+            const email = document.getElementById("email").value;
+            const password = document.getElementById("password").value;
+            const message = document.getElementById("message");
+
+            try {
+                const response = await fetch(
+                    "http://127.0.0.1:5000/api/register",
+                    {
+                        method: "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify({ name, email, password })
+                    }
+                );
+
+                const data = await response.json();
+
+                message.textContent = data.message;
+                message.style.color =
+                    data.status === "success" ? "green" : "red";
+
+                if (data.status === "success") {
+                    document.getElementById("registerForm").reset();
+                }
+
+            } catch (error) {
+                message.textContent =
+                    "Unable to connect to the backend.";
+                message.style.color = "red";
+            }
+        });
+    </script>
+
+</body>
+</html>
+```
