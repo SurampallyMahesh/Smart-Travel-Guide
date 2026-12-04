@@ -1,0 +1,559 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #f8faf9;
+    color: #173b35;
+}
+
+
+/* NAVBAR */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background: white;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 700;
+    color: #173b35;
+}
+
+.logo span {
+    color: #e99b45;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.navbar nav a {
+    text-decoration: none;
+    color: #49635d;
+    font-size: 13px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.navbar nav a:hover,
+.navbar nav a.active {
+    color: #e99b45;
+}
+
+
+/* HERO */
+
+.guidelines-hero {
+    min-height: 320px;
+    background: linear-gradient(
+        120deg,
+        #173b35,
+        #49635d
+    );
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    color: white;
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.hero-label {
+    color: #f3b467;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.hero-content h1 {
+    font-size: 43px;
+    margin-bottom: 15px;
+}
+
+.hero-content p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #e2ebe7;
+}
+
+
+/* COMMON SECTION HEADING */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.section-heading h2 {
+    font-size: 29px;
+    color: #173b35;
+    margin-bottom: 10px;
+}
+
+.section-heading p {
+    color: #788983;
+    font-size: 14px;
+}
+
+
+/* DESTINATION SEARCH */
+
+.destination-search-section {
+    padding: 65px 8% 35px;
+}
+
+.search-container {
+    max-width: 750px;
+    margin: auto;
+    position: relative;
+}
+
+.search-input-wrapper {
+    display: flex;
+    align-items: center;
+    background: white;
+    border: 1px solid #dce6e1;
+    border-radius: 12px;
+    padding: 7px 8px 7px 18px;
+    box-shadow: 0 8px 25px rgba(23, 59, 53, 0.07);
+}
+
+.search-icon {
+    font-size: 25px;
+    color: #e99b45;
+    margin-right: 12px;
+}
+
+.search-input-wrapper input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    color: #173b35;
+    padding: 12px 5px;
+}
+
+.search-input-wrapper button {
+    background: #e99b45;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 25px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.search-input-wrapper button:hover {
+    background: #d7852e;
+}
+
+.search-hint {
+    font-size: 12px;
+    color: #89968f;
+    margin-top: 12px;
+}
+
+
+/* SEARCH SUGGESTIONS */
+
+.suggestions {
+    position: absolute;
+    top: calc(100% - 25px);
+    left: 0;
+    width: 100%;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    z-index: 10;
+    overflow: hidden;
+}
+
+.suggestion-item {
+    padding: 13px 18px;
+    border-bottom: 1px solid #edf1ef;
+    cursor: pointer;
+    font-size: 13px;
+    color: #49635d;
+    transition: 0.2s;
+}
+
+.suggestion-item:hover {
+    background: #f2f7f4;
+    color: #173b35;
+}
+
+.suggestion-item:last-child {
+    border-bottom: none;
+}
+
+.suggestion-message {
+    padding: 14px 18px;
+    font-size: 13px;
+    color: #788983;
+}
+
+
+/* DESTINATION INFORMATION */
+
+.destination-info {
+    max-width: 1050px;
+    margin: 25px auto 55px;
+    padding: 0 25px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: center;
+}
+
+.destination-info.hidden {
+    display: none;
+}
+
+.destination-image img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 15px;
+    background: #e7eeea;
+}
+
+.destination-description {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(23, 59, 53, 0.06);
+}
+
+.destination-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 600;
+    color: #e99b45;
+    margin-bottom: 10px;
+}
+
+.destination-description h2 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+#destinationLocation {
+    color: #89968f;
+    font-size: 13px;
+    margin-bottom: 17px;
+}
+
+#destinationSummary {
+    color: #66766f;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 22px;
+}
+
+.map-button {
+    display: inline-block;
+    text-decoration: none;
+    background: #173b35;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 7px;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.map-button:hover {
+    background: #49635d;
+}
+
+
+/* GUIDELINES */
+
+.guidelines-section {
+    padding: 55px 8%;
+}
+
+.tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.tab {
+    border: none;
+    background: white;
+    color: #49635d;
+    padding: 11px 24px;
+    border-radius: 25px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    transition: 0.3s;
+}
+
+.tab:hover,
+.tab.active {
+    background: #e99b45;
+    color: white;
+}
+
+
+/* GUIDELINE CARDS */
+
+.guideline-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.guideline-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid #edf1ef;
+    transition: 0.3s;
+}
+
+.guideline-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(23, 59, 53, 0.08);
+}
+
+.guideline-icon {
+    width: 48px;
+    height: 48px;
+    background: #fff2e3;
+    color: #e99b45;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 23px;
+    margin-bottom: 17px;
+}
+
+.guideline-card h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: #173b35;
+}
+
+.guideline-card p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #788983;
+}
+
+
+/* PACKING CHECKLIST */
+
+.checklist-section {
+    padding: 55px 8%;
+    background: #f0f5f2;
+}
+
+.checklist-card {
+    max-width: 850px;
+    margin: auto;
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(23, 59, 53, 0.05);
+}
+
+.checklist-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 17px;
+}
+
+.checklist-header h3 {
+    font-size: 17px;
+}
+
+.checklist-header span {
+    color: #e99b45;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 9px;
+    background: #edf1ef;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+#progressFill {
+    width: 0%;
+    height: 100%;
+    background: #e99b45;
+    border-radius: 20px;
+    transition: width 0.3s;
+}
+
+.packing-checklist {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.packing-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    color: #49635d;
+}
+
+.packing-item input {
+    accent-color: #e99b45;
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+
+/* TRAVEL NOTE */
+
+.travel-note {
+    max-width: 850px;
+    margin: 55px auto;
+    padding: 25px;
+    background: #fff4e8;
+    border-left: 4px solid #e99b45;
+    border-radius: 8px;
+}
+
+.travel-note h3 {
+    color: #173b35;
+    margin-bottom: 10px;
+}
+
+.travel-note p {
+    color: #788983;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* FOOTER */
+
+.footer {
+    background: #173b35;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+.footer h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+
+.footer p {
+    color: #c5d3cd;
+    font-size: 13px;
+}
+
+.footer .copyright {
+    margin-top: 18px;
+    font-size: 11px;
+    color: #9aada5;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+    .navbar {
+        justify-content: center;
+    }
+
+    .navbar nav {
+        justify-content: center;
+    }
+
+    .guideline-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 650px) {
+    .hero-content h1 {
+        font-size: 32px;
+    }
+
+    .destination-info {
+        grid-template-columns: 1fr;
+        margin-top: 15px;
+    }
+
+    .destination-image img {
+        height: 230px;
+    }
+
+    .guideline-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .packing-checklist {
+        grid-template-columns: 1fr;
+    }
+
+    .search-input-wrapper {
+        flex-wrap: wrap;
+    }
+
+    .search-input-wrapper input {
+        width: calc(100% - 55px);
+    }
+
+    .search-input-wrapper button {
+        width: 100%;
+        margin-top: 8px;
+    }
+
+    .checklist-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .section-heading h2 {
+        font-size: 24px;
+    }
+
+    .navbar nav {
+        gap: 12px;
+    }
+}
